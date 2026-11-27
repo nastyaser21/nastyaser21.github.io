@@ -1,0 +1,136 @@
+/* Стиль Ф1: светлый фон, тёмно-синий текст, синяя кнопка, бордовые акценты. Mobile-first. */
+:root {
+  --bg: #ffffff;
+  --soft: #f4f6fb;
+  --ink: #16213a;
+  --muted: #4a5470;
+  --blue: #1f3fb8;
+  --blue-dark: #182f8c;
+  --wine: #7a2433;
+  --line: #dfe3ee;
+  --radius: 18px;
+  --font: "Raleway", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--font); overflow-x: clip; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(30px, 7.4vw, 50px); line-height: 1.08; font-weight: 700; }
+h2 { font-size: clamp(26px, 5.6vw, 38px); line-height: 1.12; font-weight: 700; }
+h3 { font-size: 20px; line-height: 1.25; font-weight: 700; }
+p { margin: 0; }
+
+.wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 max(20px, 5vw); }
+@media (min-width: 1240px) { .wrap { padding: 0 40px; } }
+.band { padding: clamp(56px, 9vw, 104px) 0; }
+.band-soft { background: var(--soft); }
+.band-dark { background: var(--ink); color: #fff; }
+.muted { color: var(--muted); margin-top: 12px; }
+
+/* Кнопки */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; white-space: nowrap; transition: background-color .15s ease; }
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-blue:hover { background: var(--blue-dark); }
+.btn-light { background: #fff; color: var(--ink); }
+.btn-light:hover { background: #e9ecf5; }
+.btn-small { min-height: 44px; padding: 0 20px; font-size: 15px; }
+
+/* Шапка */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(244, 246, 251, .92); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; }
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+.brand { color: var(--wine); font-weight: 700; text-decoration: none; font-size: 16px; }
+.menu { display: none; gap: 28px; font-size: 15px; }
+.menu a { text-decoration: none; color: var(--muted); }
+.menu a:hover { color: var(--ink); }
+@media (min-width: 900px) { .menu { display: flex; } }
+
+/* Первый экран */
+.hero { padding-top: clamp(24px, 5vw, 64px); }
+.hero-in { display: grid; gap: 40px; align-items: center; }
+.lead { font-size: 17px; color: var(--muted); margin: 18px 0 28px; max-width: 46ch; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 36px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+.facts dt { color: var(--wine); font-weight: 700; font-size: clamp(21px, 5.6vw, 28px); line-height: 1.1; white-space: nowrap; }
+.facts dd { margin: 4px 0 0; font-size: 14px; color: var(--muted); line-height: 1.4; }
+.portrait { position: relative; width: min(100%, 340px); aspect-ratio: 1; margin: 0 auto; }
+.portrait::before { content: ""; position: absolute; inset: 0; border: 2px solid var(--wine); border-radius: 50%; }
+.portrait img { position: absolute; inset: 7%; width: 86%; height: 86%; object-fit: cover; border-radius: 50%; }
+@media (min-width: 900px) {
+  .hero-in { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; }
+  .portrait { width: min(100%, 440px); }
+}
+
+/* Две колонки: заголовок слева, содержание справа */
+.split { display: grid; gap: 28px; }
+@media (min-width: 900px) { .split { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; } }
+
+/* Боли */
+.pains { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.pains li { padding: 18px 0 18px 36px; border-top: 1px solid var(--line); position: relative; font-size: 17px; }
+.pains li:last-child { border-bottom: 1px solid var(--line); }
+.pains li::before { content: ""; position: absolute; left: 4px; top: 29px; width: 14px; height: 2px; background: var(--wine); }
+
+/* Услуги */
+.services { display: grid; gap: 20px; margin-top: 32px; }
+@media (min-width: 760px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.service { background: #fff; border-radius: var(--radius); padding: clamp(24px, 4vw, 36px); display: flex; flex-direction: column; gap: 14px; }
+.service p { color: var(--muted); }
+.service .result { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+.service .result span { display: block; color: var(--wine); font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.services-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: 28px; }
+.services-foot p { color: var(--muted); max-width: 52ch; }
+
+/* Шаги */
+.steps { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 28px; counter-reset: none; }
+@media (min-width: 760px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } }
+.steps li { display: grid; gap: 10px; padding-top: 20px; border-top: 2px solid var(--line); }
+.steps li:first-child { border-top-color: var(--wine); }
+.step-num { color: var(--wine); font-weight: 700; font-size: 40px; line-height: 1; }
+.steps p { color: var(--muted); }
+
+/* Кейсы */
+.cases { display: grid; gap: 20px; margin-top: 32px; }
+.case { background: #fff; border-radius: var(--radius); padding: clamp(24px, 4vw, 40px); display: grid; gap: 22px; }
+@media (min-width: 900px) { .case { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 48px; } }
+.case-company { color: var(--wine); font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+.case h3 { font-size: clamp(22px, 3vw, 26px); }
+.case-body { margin: 0; display: grid; gap: 16px; }
+.case-body dt { font-weight: 700; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.case-body dd { margin: 0; }
+.case-result { background: var(--soft); border-radius: 12px; padding: 16px 18px; }
+.case-result dt { color: var(--wine); }
+
+/* Отзывы */
+.reviews { display: grid; gap: 20px; margin-top: 32px; }
+@media (min-width: 900px) { .reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.review { margin: 0; padding: 28px 0 0; border-top: 2px solid var(--line); display: flex; flex-direction: column; gap: 18px; }
+.review blockquote { margin: 0; font-size: 19px; line-height: 1.45; font-weight: 600; }
+.review blockquote::before { content: "«"; color: var(--wine); }
+.review blockquote::after { content: "»"; color: var(--wine); }
+.review figcaption { margin-top: auto; font-size: 14px; color: var(--muted); line-height: 1.45; }
+.review figcaption span { display: block; color: var(--ink); font-weight: 600; margin-top: 2px; }
+
+/* Обо мне */
+.about-p { margin-top: 16px; font-size: 17px; max-width: 60ch; }
+.about-list { background: #fff; border-radius: var(--radius); padding: clamp(24px, 4vw, 36px); align-self: start; }
+.about-list h3 { font-size: 17px; color: var(--wine); }
+.about-list ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.about-list li { padding: 10px 0; border-top: 1px solid var(--line); }
+.about-list li:first-child { border-top: 0; }
+
+/* Финальный призыв */
+.final-in { display: grid; gap: 18px; }
+.final-in > * { max-width: 720px; }
+.final p { color: #cfd5e6; font-size: 17px; }
+.final-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 10px; }
+.link-light { color: #fff; font-weight: 600; text-underline-offset: 4px; padding: 12px 0; }
+
+/* Подвал */
+.foot { background: var(--ink); color: #aeb6cc; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 14px; }
+.foot-in { display: flex; flex-wrap: wrap; gap: 10px 28px; padding-top: 24px; padding-bottom: 28px; }
+.foot a { color: #aeb6cc; text-underline-offset: 3px; }
+.foot a:hover { color: #fff; }
