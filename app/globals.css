@@ -56,6 +56,11 @@ p { margin: 0; }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 36px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
 .facts dt { color: var(--wine); font-weight: 700; font-size: clamp(21px, 5.6vw, 28px); line-height: 1.1; white-space: nowrap; }
 .facts dd { margin: 4px 0 0; font-size: 14px; color: var(--muted); line-height: 1.4; }
+@media (max-width: 599px) {
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .facts div { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 12px; align-items: baseline; }
+  .facts dd { margin: 0; }
+}
 .portrait { position: relative; width: min(100%, 340px); aspect-ratio: 1; margin: 0 auto; }
 .portrait::before { content: ""; position: absolute; inset: 0; border: 2px solid var(--wine); border-radius: 50%; }
 .portrait img { position: absolute; inset: 7%; width: 86%; height: 86%; object-fit: cover; border-radius: 50%; }
