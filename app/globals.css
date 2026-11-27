@@ -101,6 +101,10 @@ p { margin: 0; }
 .case-body { margin: 0; display: grid; gap: 16px; }
 .case-body dt { font-weight: 700; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
 .case-body dd { margin: 0; }
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ticks li { position: relative; padding-left: 22px; line-height: 1.5; }
+.ticks li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--wine); }
+.case-body dd { max-width: 62ch; }
 .case-result { background: var(--soft); border-radius: 12px; padding: 16px 18px; }
 .case-result dt { color: var(--wine); }
 

@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: meta.title,
   description: meta.description,
   authors: [{ name }],
+  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   openGraph: {
     type: "website",
     locale: "ru_RU",

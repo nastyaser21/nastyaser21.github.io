@@ -135,11 +135,23 @@ export default function Home() {
                     </div>
                     <div>
                       <dt>Что сделала</dt>
-                      <dd>{c.done}</dd>
+                      <dd>
+                        <ul className="ticks">
+                          {c.done.map((d) => (
+                            <li key={d}>{d}</li>
+                          ))}
+                        </ul>
+                      </dd>
                     </div>
                     <div className="case-result">
                       <dt>Итог</dt>
-                      <dd>{c.result}</dd>
+                      <dd>
+                        <ul className="ticks">
+                          {c.result.map((d) => (
+                            <li key={d}>{d}</li>
+                          ))}
+                        </ul>
+                      </dd>
                     </div>
                   </dl>
                 </article>
